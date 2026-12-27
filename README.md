@@ -1,76 +1,93 @@
-# Remarket — Nền tảng Mua Bán & Tái Sinh Đồ Cũ (Frontend)
+# Remarket — C2C Secondhand Marketplace (Frontend)
 
-Ứng dụng web thương mại điện tử đồ cũ được thiết kế lại theo phong cách **tối giản hiện đại (Modern Minimalist)** — kết hợp **Trang Landing Page**, **Chợ Người mua (Buyer Marketplace)**, **Kênh Người Bán (Seller Center 6 phân hệ)** và **Chat Realtime (Socket.IO)**.
+[![Frontend CI](https://github.com/daohuynh05/remarket-frontend/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/daohuynh05/remarket-frontend/actions/workflows/ci-cd.yml)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![Vite 7](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?logo=tailwindcss&logoColor=white)
+
+A modern minimalist C2C secondhand marketplace web application built with **React 19, Vite, Redux Toolkit, Tailwind CSS v4**, and **Socket.IO**.
+
+- **Live Demo:** https://remarket-teal.vercel.app
+- **Backend API Repo:** [daohuynh05/beremarket](https://github.com/daohuynh05/beremarket) *(Node.js, Express, MongoDB, Socket.IO, JWT/RBAC, Jest & Supertest)*
 
 ---
 
-## Ảnh chụp giao diện thực tế
+## Screenshots
 
-### 1. Trang Landing Page (`/`)
+### 1. Landing Page (`/`)
 ![Landing Page Remarket](./docs/screenshots/landing-page.png)
 
-### 2. Chợ Người mua — Buyer Marketplace (`/marketplace`)
-![Chợ sản phẩm Remarket](./docs/screenshots/marketplace.png)
+### 2. Buyer Marketplace (`/marketplace`)
+![Buyer Marketplace Remarket](./docs/screenshots/marketplace.png)
 
-### 3. Kênh Người Bán — Seller Center (`/seller`)
-![Kênh Người Bán Remarket](./docs/screenshots/seller-dashboard.png)
-
----
-
-## Tính năng chính
-
-- **Landing Page (`/`):** Bố cục bất đối xứng tối giản, ảnh biên tập bo góc cutout `100k+ Người dùng tin chọn`, dải carousel nổi bật, lưới danh mục, tin đăng tuyển chọn, quy trình 3 bước và lời kêu gọi mở gian hàng.
-- **Khu vực Người mua (`/marketplace`, `/product/:id`, `/favorites`, `/messages`, `/profile`):**
-  - Tìm kiếm & lọc đa chiều (từ khóa, danh mục, tỉnh/thành, khoảng giá, sắp xếp) kết nối trực tiếp API Backend.
-  - Xem chi tiết sản phẩm, gửi yêu cầu mua / trả giá (`POST /v1/orders`), lưu tin yêu thích và nhắn tin realtime đính kèm thẻ sản phẩm.
-- **Kênh Người Bán — Seller Center (`/seller/*`):**
-  - Bảo vệ bằng phân quyền RBAC (`SellerRouteGuard`): chặn khách chưa đăng nhập, tự động yêu cầu kích hoạt quyền `seller` đối với tài khoản `client`.
-  - Đầy đủ 6 phân hệ nối trực tiếp MongoDB: **Tổng quan Dashboard**, **Quản lý sản phẩm & Đăng/Sửa tin**, **Quản lý đơn hàng / Yêu cầu mua**, **Tin nhắn realtime với khách**, **Đánh giá từ người mua**, và **Cài đặt gian hàng**.
-- **Chat Realtime (Socket.IO):** Kết nối WebSocket xác thực JWT, đồng bộ 2 chiều giữa Người mua và Người bán, hỗ trợ trạng thái đang nhập (`typing`), đính kèm thẻ sản phẩm và đánh dấu đã đọc.
+### 3. Seller Center (`/seller`)
+![Seller Center Remarket](./docs/screenshots/seller-dashboard.png)
 
 ---
 
-## Công nghệ sử dụng
+## Key Features
 
-- **Framework:** React 19, Vite 7, React Router v7
-- **Styling & UI:** Tailwind CSS v4, Lucide React, Framer Motion, Sonner, font `Be Vietnam Pro`
-- **Networking & Realtime:** Axios (tự động refresh token khi `410 GONE`), `socket.io-client`
-- **Deploy & CI/CD:** Vercel (`vercel.json` SPA rewrite + security headers), GitHub Actions (`.github/workflows/ci-cd.yml`)
+- **Landing Page (`/`):** Editorial minimalist layout with featured carousel, category grid, curated listings, 3-step buying/selling guide, and seller onboarding CTA.
+- **Buyer Marketplace (`/marketplace`, `/product/:id`, `/favorites`, `/messages`, `/profile`):**
+  - Multi-facet search and filtering (keyword, category, city/province, price range, sort) powered by the REST API.
+  - Product details with buy/offer requests (`POST /v1/orders`), favorites management, and real-time buyer–seller chat with embedded product cards.
+- **6-Module Seller Center (`/seller/*`):**
+  - Guarded by role-based access control (`SellerRouteGuard`): redirects guests and prompts `client` accounts to activate `seller` access.
+  - Connected end-to-end to MongoDB: **Dashboard Overview**, **Listing Management (Create/Edit/Status)**, **Order & Offer Management**, **Real-Time Buyer Messages**, **Reviews & Replies**, and **Shop Profile Settings**.
+- **Real-Time Messaging (Socket.IO):** JWT-authenticated WebSocket connection with instant message sync, typing indicators (`typing` / `stopTyping`), product card attachments, and read receipts.
 
 ---
 
-## Hướng dẫn chạy Local
+## Tech Stack
 
-### 1. Cài đặt dependencies
+| Layer | Technologies |
+| :--- | :--- |
+| **Core** | React 19, Vite 7, React Router v7 |
+| **State & Data** | Redux Toolkit, `redux-persist`, Axios (auto refresh-token interceptor on `410 GONE`) |
+| **UI & Styling** | Tailwind CSS v4, Material UI, DaisyUI, Lucide React, Framer Motion, Sonner |
+| **Real-Time & Auth** | `socket.io-client`, Google OAuth (`@react-oauth/google`), Firebase |
+| **Deployment & CI/CD** | Vercel (`vercel.json` SPA rewrites), GitHub Actions (`.github/workflows/ci-cd.yml`) |
+
+---
+
+## Local Setup
+
+### 1. Install dependencies
 ```bash
 npm install
 ```
 
-### 2. Cấu hình biến môi trường
-Tạo file `.env` từ [.env.example](./.env.example):
+### 2. Configure environment variables
+Copy `.env.example` to `.env`:
 ```env
 VITE_API_URL=http://localhost:8017/v1
 VITE_API_ROOT=http://localhost:8017
 ```
 
-### 3. Khởi chạy Development Server
+### 3. Run the development server
 ```bash
 npm run dev
 ```
-Truy cập `http://localhost:5173`.
-
-### 4. Tài khoản demo (sau khi chạy `npm run seed` ở Backend)
-Mật khẩu chung: `Remarket@123`
-- **Seller:** `seller@remarket.vn`
-- **Buyer:** `buyer@remarket.vn`
-- **Admin:** `admin@remarket.vn`
+Open `http://localhost:5173`. (Run [daohuynh05/beremarket](https://github.com/daohuynh05/beremarket) locally on port `8017` or point `VITE_API_URL` to your deployed backend.)
 
 ---
 
-## Deploy lên Vercel
+## Demo Accounts
 
-1. Import repository lên **Vercel** (Framework Preset: `Vite`, Build Command: `npm run build`, Output Directory: `dist`).
-2. Thêm 2 biến môi trường trên Vercel:
+Seeded by `npm run seed` in the backend repo (`daohuynh05/beremarket`).
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Seller** | `seller@remarket.vn` | `Remarket@123` |
+| **Buyer (`client`)** | `buyer@remarket.vn` | `Remarket@123` |
+| **Admin** | `admin@remarket.vn` | `Remarket@123` |
+
+---
+
+## Deployment (Vercel)
+
+1. Import this repository into **Vercel** (`Framework Preset: Vite`, `Build Command: npm run build`, `Output Directory: dist`).
+2. Add environment variables:
    - `VITE_API_URL=https://<backend-domain>/v1`
    - `VITE_API_ROOT=https://<backend-domain>`
-3. Repo đã cấu hình sẵn `vercel.json` để xử lý SPA routing và GitHub Actions CI/CD tự động kiểm tra build trên mọi PR/push.
+3. SPA routing is pre-configured in `vercel.json`, and GitHub Actions automatically verifies the production build on every push and pull request.
