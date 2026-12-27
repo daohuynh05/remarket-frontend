@@ -7,7 +7,7 @@
 
 A modern minimalist C2C secondhand marketplace web application built with **React 19, Vite, Redux Toolkit, Tailwind CSS v4**, and **Socket.IO**.
 
-- **Live Demo:** https://remarket-teal.vercel.app
+- **Live Demo:** https://remarket-webapp.vercel.app
 - **Backend API Repo:** [daohuynh05/beremarket](https://github.com/daohuynh05/beremarket) *(Node.js, Express, MongoDB, Socket.IO, JWT/RBAC, Jest & Supertest)*
 
 ---
